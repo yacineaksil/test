@@ -1,0 +1,63 @@
+{
+ "description": "Ticket généré n°1 (6 sélections, cote ~1000.0)",
+ "mise": null,
+ "devise": null,
+ "cote_totale": 955.122,
+ "probabilite_reelle": 0.00078,
+ "selections": [
+  {
+   "ligue": "eng.2",
+   "date": "2026-11-29",
+   "heure": "13:00",
+   "domicile": "Swansea City",
+   "exterieur": "Cardiff City",
+   "pari": "1",
+   "cote": 2.15
+  },
+  {
+   "ligue": "eng.1",
+   "date": "2026-11-29",
+   "heure": "15:05",
+   "domicile": "Fulham",
+   "exterieur": "AFC Bournemouth",
+   "pari": "N",
+   "cote": 3.45
+  },
+  {
+   "ligue": "eng.1",
+   "date": "2026-11-29",
+   "heure": "17:30",
+   "domicile": "Arsenal",
+   "exterieur": "Manchester City",
+   "pari": "2",
+   "cote": 3.55
+  },
+  {
+   "ligue": "esp.1",
+   "date": "2026-11-29",
+   "heure": "18:30",
+   "domicile": "Celta Vigo",
+   "exterieur": "Villarreal",
+   "pari": "N",
+   "cote": 3.55
+  },
+  {
+   "ligue": "fra.1",
+   "date": "2026-11-29",
+   "heure": "20:45",
+   "domicile": "Lyon",
+   "exterieur": "AS Monaco",
+   "pari": "N",
+   "cote": 3.35
+  },
+  {
+   "ligue": "esp.1",
+   "date": "2026-12-09",
+   "heure": "20:00",
+   "domicile": "Rayo Vallecano",
+   "exterieur": "Athletic Club",
+   "pari": "1",
+   "cote": 3.05
+  }
+ ]
+}
