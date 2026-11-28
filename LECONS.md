@@ -235,6 +235,20 @@ ticket intermédiaire ❌ (1/4), ticket « même niveau » ❌ (3/7).
 - Rappel : une sélection à 64 % échoue 1 fois sur 3 ; un ticket de 14 sélections à ~63 % ne passe
   qu'environ 1 fois sur 390, et la plupart du temps il tombe dès les premières sélections.
 
+## 28 novembre 2026 (soir) — Samedi : favoris et marchés combinés
+
+- Sélections « à plus de 60 % » jouées samedi après-midi : 2 sur 5 passées (Leeds 3-0, Leicester 1-0) ;
+  perdues : Wolves (0-0), Birmingham (2-4), Stockport (1-2). Attendu ≈ 3,2 sur 5 : mauvais jour pour les
+  favoris, mais dans la variance normale (5 matchs).
+- Tickets A/B de l'utilisateur : les 6 « pas de nul + les deux équipes marquent » → 2 passés (Málaga 3-4,
+  Paderborn 8-1) pour ≈ 2,3 attendus selon notre estimation : l'estimation (Poisson calé sur les cotes)
+  est cohérente ; le problème de ce marché reste la marge du bookmaker (6 à 13 %), pas la prévision.
+- Betis (61 %, 2UP) a perdu 0-1 contre Rayo ; Hertha (69 %) a gagné 4-0.
+- Ticket B optimisé (mêmes matchs, marchés les moins chers) : 3/8, perdu.
+- Bilan de la semaine : les tickets prudents (cote 1,5 à 2,5 : jeudi « 2 favoris + 2 doubles chances »,
+  NBA prudent) ont gagné ; tous les tickets à grosse cote (27, 95, 295, 352) ont perdu, comme le
+  prévoyaient leurs probabilités (1 sur 35 à 1 sur 700).
+
 ## Bilans automatiques
 
 <!-- bilan-auto:2026-11-25 -->
