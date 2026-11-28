@@ -1,0 +1,89 @@
+{
+ "description": "Ticket du 28/11 au soir (10 sélections, cote 7,877) — joué",
+ "mise": null,
+ "devise": null,
+ "cote_totale": 7.877,
+ "selections": [
+  {
+   "ligue": "esp.1",
+   "date": "2026-11-28",
+   "domicile": "Real Madrid",
+   "exterieur": "Alavés",
+   "pari": "1X+2.5",
+   "pari_affiche": "1X et plus de 2,5 buts @1.34 → ❌ perdu (1-2)",
+   "cote": 1.34
+  },
+  {
+   "ligue": "ned.1",
+   "date": "2026-11-28",
+   "domicile": "Cambuur",
+   "exterieur": "Sparta Rotterdam",
+   "pari": "1N",
+   "pari_affiche": "Double chance 1X @1.285 → ✅ (2-2)",
+   "cote": 1.285
+  },
+  {
+   "ligue": "ita.1",
+   "date": "2026-11-28",
+   "domicile": "Internazionale",
+   "exterieur": "Genoa",
+   "pari": "1",
+   "pari_affiche": "V1 @1.245 → ✅ (4-0)",
+   "cote": 1.245
+  },
+  {
+   "ligue": "esp.2",
+   "date": "2026-11-28",
+   "domicile": "Real Valladolid",
+   "exterieur": "Real Sociedad II",
+   "pari": "1N",
+   "pari_affiche": "Double chance 1X @1.217 → ✅ (3-1)",
+   "cote": 1.217
+  },
+  {
+   "ligue": "fra.1",
+   "date": "2026-11-28",
+   "domicile": "Le Havre",
+   "exterieur": "Strasbourg",
+   "pari": "N2",
+   "pari_affiche": "Double chance X2 @1.296 → ✅ (1-3)",
+   "cote": 1.296
+  },
+  {
+   "ligue": "bel.1",
+   "date": "2026-11-28",
+   "domicile": "Lommel",
+   "exterieur": "Zulte Waregem",
+   "pari": "+1.5",
+   "pari_affiche": "Plus de 1,5 buts @1.196 → ❌ perdu (0-1)",
+   "cote": 1.196
+  },
+  {
+   "ligue": "fra.1",
+   "date": "2026-11-28",
+   "domicile": "Nice",
+   "exterieur": "Troyes",
+   "pari": "+1.5",
+   "pari_affiche": "Plus de 1,5 buts @1.218 → ✅ (4-1)",
+   "cote": 1.218
+  },
+  {
+   "ligue": "fra.1",
+   "date": "2026-11-28",
+   "domicile": "Paris Saint-Germain",
+   "exterieur": "Lorient",
+   "pari": "+1.5",
+   "pari_affiche": "Plus de 1,5 buts @1.142 → ✅ (2-0)",
+   "cote": 1.142
+  },
+  {
+   "ligue": "usa.1",
+   "date": "2026-11-28",
+   "domicile": "Philadelphia Union",
+   "exterieur": "New England Revolution",
+   "pari": "+1.5",
+   "pari_affiche": "Plus de 1,5 buts @1.115 (en cours au moment de la capture)",
+   "cote": 1.115
+  }
+ ]
+}

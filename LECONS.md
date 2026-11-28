@@ -249,6 +249,18 @@ ticket intermédiaire ❌ (1/4), ticket « même niveau » ❌ (3/7).
   NBA prudent) ont gagné ; tous les tickets à grosse cote (27, 95, 295, 352) ont perdu, comme le
   prévoyaient leurs probabilités (1 sur 35 à 1 sur 700).
 
+## 28 novembre 2026 (nuit) — Ticket de 10 sélections (cote 7,9) perdu
+
+- Perdu à cause de **Real Madrid 1-2 Alavés** (sélection « 1X + plus de 2,5 buts », ~72 %) et de
+  **Lommel 0-1 Zulte** (« plus de 1,5 buts », ~78 %, la sélection la plus mal payée du ticket).
+- Real : 74 % de possession, 24 tirs (7 cadrés), 41 centres (8 réussis), 13 corners, 6 arrêts du gardien
+  adverse ; Alavés en 5-3-2 très bas, but en contre à la 22e, puis à bout portant à la 61e. Rappel : même un
+  favori à 88 % perd 1 fois sur 8 ; un bloc bas qui marque en premier change tout le match.
+- Les 7 autres sélections sont passées (Inter 4-0 malgré la rotation : le marché avait vu juste à 80 %).
+- Chiffres de la soirée : ticket à ~15 % de chances, perdu comme dans 85 % des cas.
+- Nouvel outil : `analyse_match.py` reconstitue un match (systèmes, style, carte des tirs, temps forts,
+  buts, joueurs clés) à partir des données ESPN — pas de vidéo ni de suivi des joueurs.
+
 ## Bilans automatiques
 
 <!-- bilan-auto:2026-11-25 -->
