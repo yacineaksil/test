@@ -1,0 +1,16 @@
+{
+ "description": "Ticket « parfait » du 29/11 (argent fictif) — 8 sélections, une par match, marché + recherche + leçons",
+ "mise": null,
+ "devise": null,
+ "cote_totale": 8.054,
+ "selections": [
+  {"ligue": "tur.1", "date": "2026-11-29", "domicile": "Fenerbahce", "exterieur": "Erzurum", "pari": "1", "pari_affiche": "Victoire Fenerbahçe (17h00) — marché 79 %", "cote": 1.22},
+  {"ligue": "eng.1", "date": "2026-11-29", "domicile": "Arsenal", "exterieur": "Manchester City", "pari": "1N", "pari_affiche": "Arsenal ou nul (17h30) — marché 72 %, Opta 78 %", "cote": 1.35},
+  {"ligue": "ita.1", "date": "2026-11-29", "domicile": "AS Roma", "exterieur": "Monza", "pari": "1", "pari_affiche": "Victoire Roma (18h00) — marché 80 %", "cote": 1.21},
+  {"ligue": "esp.1", "date": "2026-11-29", "domicile": "Celta Vigo", "exterieur": "Villarreal", "pari": "-3.5", "pari_affiche": "Moins de 3,5 buts (18h30) — modèle 67 %, 12 matchs du Celta sur 13 sous 3,5", "cote": 1.40},
+  {"ligue": "por.1", "date": "2026-11-29", "domicile": "Gil Vicente", "exterieur": "Estoril", "pari": "1N", "pari_affiche": "Gil Vicente ou nul (19h00) — marché 80 %", "cote": 1.22},
+  {"ligue": "bel.1", "date": "2026-11-29", "domicile": "Union St.-Gilloise", "exterieur": "KAA Gent", "pari": "-3.5", "pari_affiche": "Moins de 3,5 buts (19h15) — modèle 67 %, deux meilleures défenses", "cote": 1.40},
+  {"ligue": "ita.1", "date": "2026-11-29", "domicile": "Como", "exterieur": "Juventus", "pari": "1N", "pari_affiche": "Como ou nul (20h45) — marché 77 %", "cote": 1.30},
+  {"ligue": "por.1", "date": "2026-11-29", "domicile": "FC Porto", "exterieur": "Sporting CP", "pari": "1N", "pari_affiche": "Porto ou nul (21h30) — marché 78 %", "cote": 1.30}
+ ]
+}
