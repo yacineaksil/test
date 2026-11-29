@@ -291,7 +291,15 @@ python3 ticket_analyse.py tickets/mon_ticket.json   # verdict de la méthode à 
 python3 methode.py tickets/mon_ticket.json           # le verdict seul
 python3 ticket_generer.py --methode --ligues foot    # tickets conformes (2 sélections, cote ~1,7)
 python3 bilan_global.py                              # bilan complet → bilans/bilan_global.md
+python3 programme.py --jour 2026-11-30               # toutes les rencontres du jour, jugées avec la méthode
 ```
+
+`programme.py` liste toutes les rencontres du jour (football : jour de Paris à partir de 6 h ;
+sports US : la nuit américaine), choisit pour chaque match la sélection autorisée la mieux payée
+qui atteint 75 %, applique les drapeaux rouges automatiques (cote qui monte, changement
+d'entraîneur ou blessures dans l'actu ESPN, garde-fou US), donne la « cote mini » à accepter chez
+le bookmaker et propose deux tickets conformes (le plus sûr, le mieux payé) →
+`pronostics/programme_<jour>.md`.
 
 `bilan_global.py` règle chaque sélection de chaque fichier de `tickets/` avec les résultats
 ESPN, compare les chances annoncées aux résultats (par tranche, par type de pari, par
