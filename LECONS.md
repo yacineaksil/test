@@ -261,6 +261,44 @@ ticket intermédiaire ❌ (1/4), ticket « même niveau » ❌ (3/7).
 - Nouvel outil : `analyse_match.py` reconstitue un match (systèmes, style, carte des tirs, temps forts,
   buts, joueurs clés) à partir des données ESPN — pas de vidéo ni de suivi des joueurs.
 
+## 29 novembre 2026 — Ticket « parfait » (argent fictif) et bilan global
+
+- Ticket de 8 sélections choisies match par match (marché + recherche web + leçons), cote ≈ 8,
+  ≈ 1 chance sur 10 : **7 sur 8 passées, perdu sur Union – Gand « moins de 3,5 buts » (3-1)**.
+  Fenerbahçe 3-0, Arsenal 2-2, Roma 4-0, Celta 1-2, Gil Vicente 4-1, Como 3-0, Porto 2-0.
+- La sélection perdue est celle dont j'avais **remonté** la chance avec la recherche (« plutôt 75 % »
+  au lieu des 69 % du marché, deux meilleures défenses, trois nuls de suite entre elles). L'autre pari
+  remonté de la même façon (Celta « moins de 3,5 ») est passé de justesse (3 buts).
+- Les matchs **écartés** par la recherche ont donné raison à l'écart : Standard 3-1 Bruges, Dortmund 1-2,
+  Real Sociedad 2-4, Arezzo (nouvel entraîneur) 1-0 Pisa, Lyon 1-3. NEC – Twente « les deux marquent »
+  (confiance haute, laissé en option) : 0-1.
+- Les paris conseillés par les trois agents de recherche : 12 passés sur 23 (≈ 15 attendus au marché) ;
+  « confiance haute » 4 sur 5, « moyenne » 6 sur 15.
+- Ce que la méthode aurait joué sur ce ticket : Roma + Gil Vicente ou nul + Fenerbahçe, cote ≈ 1,80,
+  ≈ 41 % de chances prudentes → gagné.
+
+### Leçon H — La recherche élimine, elle ne remonte jamais une chance (R10)
+
+La seule sélection perdue du ticket est celle dont la chance avait été remontée par la recherche ;
+les matchs écartés par la recherche ont tous mal tourné pour le pari qu'on aurait fait. Désormais, la
+recherche web sert uniquement à trouver des drapeaux rouges (à noter dans le champ `drapeaux` de la
+sélection) ; la chance reste celle du marché.
+
+### Bilan global (`bilan_global.py`, 139 sélections et 39 tickets du 25 au 29/11)
+
+- Chances annoncées trop optimistes : 51 % de sélections gagnées pour 60 % annoncés (écart d'environ
+  2 écarts-types : un peu de malchance, mais on ne peut pas l'ignorer) → décote de 5 points (R2).
+- Taille des tickets : 1 sélection 7 gagnés sur 10 ; 2–3 sélections 1 sur 7 ; 4–6 sélections 1 sur 9 ;
+  7 et plus 0 sur 13. Mise fixe sur chaque ticket : −67 % ; chaque sélection jouée seule : −21 %.
+- Ce qui a tenu : double chance (12/16 pour 75 % annoncés), vainqueur en sport US (19/29 pour 64 %),
+  « moins de … buts » (6/10 pour 60 %). Ce qui a coûté : « plus de … buts » (3/8 pour 72 %), match nul
+  (0/6), combinés (2/8), victoire de favoris qui font tourner (2/7), cotes en hausse avant le match (1/5).
+- Nouvel entraîneur / intérim chez l'adversaire : 3 équipes sur 5 n'ont pas perdu (Lincoln, Zulte,
+  Arezzo) → drapeau rouge (R5).
+- Les règles sont écrites dans `REGLES.md` et appliquées par `methode.py`. Appliquées après coup sur
+  ces 5 jours : 9 tickets gagnés sur 13, −7 % au lieu de −67 %. **Calcul fait sur les mêmes données que
+  les règles : à confirmer sur les prochains jours** (relancer `bilan_global.py`).
+
 ## Bilans automatiques
 
 <!-- bilan-auto:2026-11-25 -->

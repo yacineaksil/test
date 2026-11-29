@@ -27,7 +27,7 @@ import paris_espn as pe
 import ticket_analyse as ta
 
 
-MARCHES = ("1n2", "ml", "handicap", "total")
+MARCHES = ("1n2", "dc", "ml", "handicap", "total")
 
 
 def options_us(m, marches):
@@ -85,6 +85,11 @@ def collecter(ligues, du, au, marge_minutes, avec_buts, min_titulaires=0, jusqua
                 if "1n2" in marches or "ml" in marches:
                     for code in ("1", "N", "2"):
                         opts.append((code, m["cotes"][code], m["probas"][code]))
+                if "dc" in marches:
+                    # double chance : cote reconstituée depuis le 1N2 (marge comprise), probabilité du marché
+                    for code, a, b in (("1N", "1", "N"), ("N2", "N", "2")):
+                        if m["cotes"].get(a) and m["cotes"].get(b) and code in m["probas"]:
+                            opts.append((code, 1 / (1 / m["cotes"][a] + 1 / m["cotes"][b]), m["probas"][code]))
                 if "total" in marches and "ligne" in m["cotes"]:
                     ln = m["cotes"]["ligne"]
                     opts.append((f"+{ln}", m["cotes"]["plus"], m["probas"][f"+{ln}"]))
@@ -99,7 +104,9 @@ def collecter(ligues, du, au, marge_minutes, avec_buts, min_titulaires=0, jusqua
                             if rot:
                                 hab[code_eq] = rot["communs"]
                     m["titulaires_habituels"] = hab
-                    opts = [o for o in opts if not (o[0] in hab and hab[o[0]] < min_titulaires)]
+                    equipe = {"1": "1", "1N": "1", "2": "2", "N2": "2"}
+                    opts = [o for o in opts if not (o[0] in equipe and equipe[o[0]] in hab
+                                                    and hab[equipe[o[0]]] < min_titulaires)]
                 m["options"] = opts
                 matchs.append(m)
             d += timedelta(days=1)
@@ -216,11 +223,18 @@ def main():
                     help="codes séparés par des virgules (football : eng.1, fra.1… ; sports US : nfl, ncaaf, nba, "
                          "ncaab, nhl, mlb, wnba) ou groupes : usa (sports US + MLS), foot (tout le football), "
                          "tout. Défaut : tout le football")
-    ap.add_argument("--selections", type=int, default=7, help="nombre de sélections du ticket (défaut : 7)")
-    ap.add_argument("--cible", type=float, default=27.5, help="cote totale visée (défaut : 27.5)")
-    ap.add_argument("--tol-bas", type=float, default=0.95, help="cote minimale acceptée = cible × tol-bas (défaut : 0.95)")
-    ap.add_argument("--tol-haut", type=float, default=1.10, help="cote maximale acceptée = cible × tol-haut (défaut : 1.10)")
-    ap.add_argument("--cote-min", type=float, default=1.20, help="cote minimale d'une sélection")
+    ap.add_argument("--methode", action="store_true",
+                    help="appliquer la méthode (REGLES.md) : sélections à 75 %% ou plus, doubles chances autorisées, "
+                         "pas de cote en hausse de 3 %% ou plus, 2 sélections (3 au plus), cote visée ~1,7")
+    ap.add_argument("--selections", type=int, default=None,
+                    help="nombre de sélections du ticket (défaut : 7 ; 2 avec --methode)")
+    ap.add_argument("--cible", type=float, default=None, help="cote totale visée (défaut : 27.5 ; 1.7 avec --methode)")
+    ap.add_argument("--tol-bas", type=float, default=None,
+                    help="cote minimale acceptée = cible × tol-bas (défaut : 0.95 ; 0.85 avec --methode)")
+    ap.add_argument("--tol-haut", type=float, default=None,
+                    help="cote maximale acceptée = cible × tol-haut (défaut : 1.10 ; 1.60 avec --methode)")
+    ap.add_argument("--cote-min", type=float, default=None,
+                    help="cote minimale d'une sélection (défaut : 1.20 ; 1.10 avec --methode)")
     ap.add_argument("--cote-max", type=float, default=2.40, help="cote maximale d'une sélection")
     ap.add_argument("--avec-buts", action="store_true",
                     help="autoriser aussi plus/moins de buts ou de points (équivaut à ajouter « total » à --marches)")
@@ -246,6 +260,23 @@ def main():
     ap.add_argument("--comparer", default=None, help="ticket JSON à comparer (probabilité au départ)")
     ap.add_argument("--out", default="tickets", help="dossier des fichiers écrits (défaut : tickets)")
     args = ap.parse_args()
+    if args.methode:
+        import methode
+        defauts = {"selections": 2, "cible": 1.7, "tol_bas": 0.85, "tol_haut": 1.60, "cote_min": 1.10}
+        args.proba_min = max(args.proba_min or 0, methode.PROBA_MIN)
+        args.max_derive = methode.DERIVE_MAX if args.max_derive is None else min(args.max_derive, methode.DERIVE_MAX)
+        args.min_titulaires = max(args.min_titulaires, methode.TITULAIRES_MIN)
+        if args.demarge == "proportionnelle":
+            args.demarge = "puissance"
+        if not args.marches:
+            args.marches = "ml,dc,total"
+    else:
+        defauts = {"selections": 7, "cible": 27.5, "tol_bas": 0.95, "tol_haut": 1.10, "cote_min": 1.20}
+    for k, v in defauts.items():
+        if getattr(args, k) is None:
+            setattr(args, k, v)
+    if args.methode and args.selections > 3:
+        print(f"⚠️ Méthode : {args.selections} sélections, c'est un billet de loterie (R4 : 3 au plus).")
     pe.METHODE_DEMARGE = args.demarge
 
     du = date.fromisoformat(args.du)
@@ -299,7 +330,7 @@ def main():
         L.append(f"Dernier début accepté : {jusqua.strftime('%d/%m à %H:%M')} (heure de Paris)")
     if us or marches:
         foot = any(not pe.est_deux_issues(x) for x in ligues)
-        libelles = {"1n2": "1N2 (football)",
+        libelles = {"1n2": "1N2 (football)", "dc": "double chance (football)",
                     "ml": ("1N2 en football, vainqueur prolongation incluse en sport US" if foot
                            else "vainqueur (prolongation incluse)"),
                     "handicap": "handicap" + (" (sports US)" if foot else ""), "total": "plus/moins"}
@@ -320,6 +351,14 @@ def main():
     for n, (p, cote, ch) in enumerate(tickets, 1):
         L.append("")
         L.append(f"🎟️ TICKET {n} — cote {cote:.2f} — probabilité réelle {100 * p:.2f} % (≈ 1 fois sur {1 / p:.0f})")
+        if args.methode:
+            import methode
+            pp = math.prod(methode.prudente(matchs[i]["options"][j][2]) for i, j in ch)
+            ok = (len(ch) <= methode.MAX_SELECTIONS and pp >= methode.PROBA_TICKET_MIN
+                  and cote < methode.COTE_LOTERIE)
+            L.append(f"   Méthode : chance prudente {100 * pp:.0f} % → "
+                     + ("✅ conforme (mise : 1 à 2 % du budget)" if ok else "🎟️ billet de loterie (mise ≤ 0,5 % du budget)")
+                     + " — vérifier les compos 1 h avant (R8)")
         sels = []
         for i, j in sorted(ch, key=lambda x: matchs[x[0]]["debut_utc"]):
             m = matchs[i]

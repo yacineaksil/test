@@ -370,6 +370,16 @@ def garde_fou_us(m, code, avec_actu=True):
 
 # ---------------------------------------------------- analyse
 
+def proba_total_poisson(code, lam, maxg=12):
+    """P(plus/moins de x buts) avec deux lois de Poisson indépendantes (buts attendus du marché)."""
+    x = float(code[1:])
+    lh, la = lam
+    ph = [math.exp(-lh) * lh ** k / math.factorial(k) for k in range(maxg + 1)]
+    pa = [math.exp(-la) * la ** k / math.factorial(k) for k in range(maxg + 1)]
+    plus = sum(ph[h] * pa[a] for h in range(maxg + 1) for a in range(maxg + 1) if h + a > x)
+    return plus if code[0] == "+" else 1 - plus
+
+
 def analyser(ticket, avec_actu=True):
     snap = charger_snapshot()
     lignes_res = []
@@ -423,6 +433,13 @@ def analyser(ticket, avec_actu=True):
         probas_ref = pe.probas_marche(cotes_ref) if cotes_ref else {}
         mref = dict(m, cotes=cotes_ref, probas=probas_ref)
         p_dep, source = pe.proba_pari(code, mref, sel["cote"])
+        if (not deux and pe.type_pari(code, False) == "total" and source.startswith("estimée depuis ta cote")
+                and probas_ref.get("1") and probas_ref.get("N")):
+            # total sur une autre ligne que celle du marché : loi de Poisson calée sur le marché
+            lam = buts_attendus(probas_ref, cotes_ref.get("ligne"))
+            p_poisson = proba_total_poisson(code, lam) if lam else None
+            if p_poisson:
+                p_dep, source = p_poisson, "loi de Poisson calée sur le marché DraftKings (autre ligne)"
         r["p_depart"], r["source"] = p_dep, source
         r["cote_marche"] = pe.cote_marche(code, mref) if cotes_ref else None
         r["cote_ouverture"] = pe.cote_ouverture(code, mref) if cotes_ref else None
@@ -676,10 +693,13 @@ def main():
                     help="mise (non enregistrée dans le dépôt, qui est public)")
     ap.add_argument("--gains", type=float, default=None, help="gains potentiels affichés par le bookmaker")
     ap.add_argument("--devise", default=None, help="devise des montants (ex. EUR, DZD)")
+    ap.add_argument("--sans-methode", action="store_true",
+                    help="ne pas ajouter le verdict de la méthode (REGLES.md)")
     args = ap.parse_args()
     pe.METHODE_DEMARGE = args.demarge
     with open(args.ticket, encoding="utf-8") as fh:
         ticket = json.load(fh)
+    ticket.setdefault("cote_totale", math.prod(s["cote"] for s in ticket["selections"]))
     if args.mise is not None:
         ticket["mise"] = args.mise
     if args.gains is not None:
@@ -688,6 +708,9 @@ def main():
         ticket["devise"] = args.devise
     res = analyser(ticket, avec_actu=not args.sans_actu)
     txt = rapport(ticket, res)
+    if not args.sans_methode:
+        import methode
+        txt += "\n" + methode.rapport_methode(res, avec_actu=not args.sans_actu)
     print(txt)
     base = os.path.splitext(os.path.basename(args.ticket))[0]
     chemin = os.path.join(os.path.dirname(args.ticket) or ".", f"analyse_{base}.md")

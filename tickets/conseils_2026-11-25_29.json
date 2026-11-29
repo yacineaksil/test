@@ -1,0 +1,78 @@
+{
+ "description": "Tickets et conseils donnés dans la conversation mais jamais enregistrés en fichier (25 au 29/11). Montants volontairement absents.",
+ "origine": "robot",
+ "tickets": [
+  {
+   "description": "25/11 C1 — option 1 « double chance » prudente",
+   "origine": "robot",
+   "selections": [
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Sabah FK", "exterieur": "Barcelona", "pari": "2", "cote": 1.07},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Atlético Madrid", "exterieur": "Viking", "pari": "1", "cote": 1.11},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Paris Saint-Germain", "exterieur": "AS Roma", "pari": "1N", "cote": 1.15},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Internazionale", "exterieur": "VfB Stuttgart", "pari": "1N", "cote": 1.2}
+   ]
+  },
+  {
+   "description": "25/11 C1 — option 2 « 4 grands favoris »",
+   "origine": "robot",
+   "selections": [
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Sabah FK", "exterieur": "Barcelona", "pari": "2", "cote": 1.07},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Atlético Madrid", "exterieur": "Viking", "pari": "1", "cote": 1.11},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Internazionale", "exterieur": "VfB Stuttgart", "pari": "1", "cote": 1.42},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Paris Saint-Germain", "exterieur": "AS Roma", "pari": "1", "cote": 1.53}
+   ]
+  },
+  {
+   "description": "25/11 C1 — ticket « factuel » sur les 9 matchs (cote ~95)",
+   "origine": "robot",
+   "selections": [
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Sabah FK", "exterieur": "Barcelona", "pari": "2", "cote": 1.06},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Slavia Prague", "exterieur": "Villarreal", "pari": "+2.5", "cote": 1.61},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Atlético Madrid", "exterieur": "Viking", "pari": "1", "cote": 1.11},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Club Brugge", "exterieur": "Liverpool", "pari": "2", "cote": 1.62},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Internazionale", "exterieur": "VfB Stuttgart", "pari": "1", "cote": 1.42},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Lille", "exterieur": "Bayern Munich", "pari": "2", "cote": 1.62},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Paris Saint-Germain", "exterieur": "AS Roma", "pari": "-3.5", "cote": 2.0},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Shakhtar Donetsk", "exterieur": "Fenerbahce", "pari": "1", "cote": 2.7},
+    {"ligue": "uefa.champions", "date": "2026-11-25", "domicile": "Sporting CP", "exterieur": "Manchester United", "pari": "2", "cote": 2.5}
+   ]
+  },
+  {"description": "28/11 soir — conseil isolé : Cambuur ou nul", "origine": "robot",
+   "selections": [{"ligue": "ned.1", "date": "2026-11-28", "domicile": "Cambuur", "exterieur": "Sparta Rotterdam", "pari": "1N", "cote": 1.31}]},
+  {"description": "28/11 soir — conseil isolé : Valladolid ou nul", "origine": "robot",
+   "selections": [{"ligue": "esp.2", "date": "2026-11-28", "domicile": "Real Valladolid", "exterieur": "Real Sociedad II", "pari": "1N", "cote": 1.23}]},
+  {"description": "28/11 soir — conseil isolé : Strasbourg ou nul", "origine": "robot",
+   "selections": [{"ligue": "fra.1", "date": "2026-11-28", "domicile": "Le Havre", "exterieur": "Strasbourg", "pari": "N2", "cote": 1.38}]},
+  {"description": "28/11 soir — conseil isolé : Osnabrück–Hannover plus de 1,5 buts", "origine": "robot",
+   "selections": [{"ligue": "ger.2", "date": "2026-11-28", "domicile": "VfL Osnabrück", "exterieur": "Hannover 96", "pari": "+1.5", "cote": 1.24}]},
+  {"description": "28/11 soir — remplaçant proposé : Nice–Troyes plus de 1,5 buts", "origine": "robot",
+   "selections": [{"ligue": "fra.1", "date": "2026-11-28", "domicile": "Nice", "exterieur": "Troyes", "pari": "+1.5", "cote": 1.26}]},
+  {"description": "28/11 soir — remplaçant proposé : Le Mans–Lille moins de 3,5 buts", "origine": "robot",
+   "selections": [{"ligue": "fra.1", "date": "2026-11-28", "domicile": "Le Mans", "exterieur": "Lille", "pari": "-3.5", "cote": 1.32}]},
+  {"description": "29/11 — « le plus solide » : Liverpool ou nul à Everton", "origine": "robot",
+   "selections": [{"ligue": "eng.1", "date": "2026-11-29", "domicile": "Everton", "exterieur": "Liverpool", "pari": "N2", "cote": 1.21}]},
+  {"description": "29/11 — option : Brighton ou nul", "origine": "robot",
+   "selections": [{"ligue": "eng.1", "date": "2026-11-29", "domicile": "Brighton & Hove Albion", "exterieur": "Newcastle United", "pari": "1N", "cote": 1.16}]},
+  {"description": "29/11 — option : Tottenham ou nul", "origine": "robot",
+   "selections": [{"ligue": "eng.1", "date": "2026-11-29", "domicile": "Sunderland", "exterieur": "Tottenham Hotspur", "pari": "N2", "cote": 1.26}]},
+  {"description": "29/11 — option : Hoffenheim ou nul", "origine": "robot",
+   "selections": [{"ligue": "ger.1", "date": "2026-11-29", "domicile": "TSG Hoffenheim", "exterieur": "FC Augsburg", "pari": "1N", "cote": 1.26}]},
+  {"description": "29/11 — ticket de l'utilisateur : 3 doubles chances (cote 3,11)", "origine": "utilisateur",
+   "selections": [
+    {"ligue": "ger.1", "date": "2026-11-29", "domicile": "SC Freiburg", "exterieur": "RB Leipzig", "pari": "1N", "cote": 1.616},
+    {"ligue": "ger.1", "date": "2026-11-29", "domicile": "Borussia Dortmund", "exterieur": "Bayer Leverkusen", "pari": "1N", "cote": 1.407},
+    {"ligue": "esp.1", "date": "2026-11-29", "domicile": "Real Sociedad", "exterieur": "Sevilla", "pari": "1N", "cote": 1.368}
+   ]},
+  {"description": "29/11 — ticket de l'utilisateur : 2 victoires sèches (cote 4,85)", "origine": "utilisateur",
+   "selections": [
+    {"ligue": "ger.1", "date": "2026-11-29", "domicile": "Borussia Dortmund", "exterieur": "Bayer Leverkusen", "pari": "1", "cote": 2.185},
+    {"ligue": "esp.1", "date": "2026-11-29", "domicile": "Real Sociedad", "exterieur": "Sevilla", "pari": "1", "cote": 2.221}
+   ]},
+  {"description": "29/11 — même ticket + Hoffenheim gagne (cote 8,53), élément ajouté sur conseil", "origine": "robot",
+   "selections": [
+    {"ligue": "ger.1", "date": "2026-11-29", "domicile": "TSG Hoffenheim", "exterieur": "FC Augsburg", "pari": "1", "cote": 1.757},
+    {"ligue": "ger.1", "date": "2026-11-29", "domicile": "Borussia Dortmund", "exterieur": "Bayer Leverkusen", "pari": "1", "cote": 2.185},
+    {"ligue": "esp.1", "date": "2026-11-29", "domicile": "Real Sociedad", "exterieur": "Sevilla", "pari": "1", "cote": 2.221}
+   ]}
+ ]
+}

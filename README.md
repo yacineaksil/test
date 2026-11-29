@@ -279,6 +279,28 @@ python3 ucl_bilan.py --date 2026-11-25
 Le dossier `cache/` reste ignoré par git ; `bilans/` et `historique/` sont faits pour être
 commités.
 
+## La méthode (`REGLES.md`, `methode.py`, `bilan_global.py`)
+
+Les règles générales tirées de tous les tickets joués ou conseillés depuis le 25/11/2026 sont
+dans [`REGLES.md`](REGLES.md) : 75 % minimum par sélection, 3 sélections au plus, drapeaux
+rouges éliminatoires (rotation, cote qui monte, nouvel entraîneur), marchés interdits, prix et
+mise. Elles s'appliquent toutes seules :
+
+```bash
+python3 ticket_analyse.py tickets/mon_ticket.json   # verdict de la méthode à la fin du rapport
+python3 methode.py tickets/mon_ticket.json           # le verdict seul
+python3 ticket_generer.py --methode --ligues foot    # tickets conformes (2 sélections, cote ~1,7)
+python3 bilan_global.py                              # bilan complet → bilans/bilan_global.md
+```
+
+`bilan_global.py` règle chaque sélection de chaque fichier de `tickets/` avec les résultats
+ESPN, compare les chances annoncées aux résultats (par tranche, par type de pari, par
+signal d'avant-match, par taille de ticket) et refait les tickets comme la méthode les
+aurait joués. Les conseils donnés dans la conversation sans fichier sont dans
+`tickets/conseils_2026-11-25_29.json` (champ `origine` : `robot` ou `utilisateur`).
+Une information trouvée hors d'ESPN (recherche web) se note dans la sélection :
+`"drapeaux": ["nouvel entraîneur chez l'adversaire"]` → la sélection est refusée.
+
 ## Tickets combinés, toutes compétitions (`ticket_analyse.py`, `ticket_generer.py`)
 
 Ces deux robots fonctionnent sur toutes les compétitions dont ESPN publie les cotes

@@ -82,8 +82,17 @@
    "domicile": "Philadelphia Union",
    "exterieur": "New England Revolution",
    "pari": "+1.5",
-   "pari_affiche": "Plus de 1,5 buts @1.115 (en cours au moment de la capture)",
+   "pari_affiche": "Plus de 1,5 buts @1.115 → ❌ perdu (1-0)",
    "cote": 1.115
+  },
+  {
+   "ligue": "ger.2",
+   "date": "2026-11-28",
+   "domicile": "VfL Osnabrück",
+   "exterieur": "Hannover 96",
+   "pari": "+1.5",
+   "pari_affiche": "Plus de 1,5 buts @1.256 → ❌ perdu (0-1) — sélection déjà commencée lors de la première analyse, ajoutée au bilan global",
+   "cote": 1.256
   }
  ]
 }

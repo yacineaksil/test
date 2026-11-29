@@ -1552,9 +1552,10 @@ def est_fcs(m, team_id):
 
 # --------------------------------------------------------- garde-fou actu
 
-def alertes_actu(ligue, team_id, nom_equipe, jours=7):
+def alertes_actu(ligue, team_id, nom_equipe, jours=7, mots=None):
     """Titres ESPN récents qui parlent de blessures / suspensions / rotation
-    pour l'équipe. À vérifier par un humain : c'est une recherche par mots-clés."""
+    pour l'équipe (ou des mots-clés `mots` donnés, ex. changement d'entraîneur).
+    À vérifier par un humain : c'est une recherche par mots-clés."""
     deux = est_deux_issues(ligue)
     try:
         data = get_json(url_news(ligue, team_id) if deux else NEWS.format(ligue, team_id))
@@ -1575,7 +1576,10 @@ def alertes_actu(ligue, team_id, nom_equipe, jours=7):
             continue
         cible = " ".join(jetons(nom_equipe))
         concerne = any(t in _ascii(texte) for t in cible.split() if len(t) >= 4)
-        signal = bool(_RE_ABSENCE_US.search(texte)) if deux else any(k in texte for k in MOTS_ABSENCE)
+        if mots:
+            signal = any(k in texte for k in mots)
+        else:
+            signal = bool(_RE_ABSENCE_US.search(texte)) if deux else any(k in texte for k in MOTS_ABSENCE)
         if concerne and signal:
             lien = ((art.get("links") or {}).get("web") or {}).get("href", "")
             res.append({"date": pub.date().isoformat(), "titre": titre, "lien": lien})
