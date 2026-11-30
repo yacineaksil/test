@@ -50,6 +50,11 @@ def matchs_du_jour(jour, ligues):
 
 
 def options(m):
+    """Sélections autorisées par la méthode, sans les paris refusés par l'utilisateur."""
+    return [o for o in _options(m) if o[0] not in me.PARIS_REFUSES]
+
+
+def _options(m):
     """Sélections autorisées par la méthode : (code, cote DraftKings, probabilité, source)."""
     c, p = m.get("cotes") or {}, m.get("probas") or {}
     if not c or "1" not in c or not p:

@@ -300,6 +300,10 @@ def main():
     exclus = ids_du_ticket(args.exclure)
     matchs = [m for m in collecter(ligues, du, au, args.marge_minutes, args.avec_buts, args.min_titulaires, jusqua,
                                    marches) if m["id"] not in exclus]
+    if args.methode:
+        import methode
+        for m in matchs:
+            m["options"] = [o for o in m["options"] if o[0] not in methode.PARIS_REFUSES]
     if args.proba_min is not None:
         for m in matchs:
             m["options"] = [o for o in m["options"] if o[2] >= args.proba_min]

@@ -78,6 +78,9 @@ comme leurs chances (1 sur 30 à 1 sur 1 300) le prévoyaient.
 | Match nul | 0 passé sur 6 | pari à 25–30 % par nature |
 | Buteurs, score exact | duo Tresoldi + Suárez perdu | pas de cote de marché pour vérifier, marge énorme |
 
+**Retiré à ta demande (30/11) : « moins de 3,5 buts ».** Ce n'est pas une conclusion statistique (6 sur 10
+pour 60 % annoncés), c'est ton choix : le robot ne le propose plus (`PARIS_REFUSES` dans `methode.py`).
+
 Les **marchés autorisés** sont ceux qui ont tenu leurs promesses :
 
 | Marché autorisé | Passés | Chance annoncée |
@@ -85,7 +88,7 @@ Les **marchés autorisés** sont ceux qui ont tenu leurs promesses :
 | Double chance (« ou nul ») | 12 sur 16 (75 %) | 75 % |
 | Vainqueur en sport US | 19 sur 29 (66 %) | 64 % |
 | Victoire d'un très gros favori (75 % et plus) | — | — |
-| « Moins de … buts » | 6 sur 10 | 60 % |
+| « Moins de … buts » (sauf moins de 3,5, retiré à ta demande) | 6 sur 10 | 60 % |
 
 ### R7 — Le prix compte
 On compare la cote 1xBet au juste prix (1 ÷ chance) :

@@ -31,6 +31,9 @@ MARGE_ALERTE = 0.03       # R7 : 1xBet garde plus de 3 % sur la sélection
 MARGE_MAX = 0.06          # R7 : plus de 6 % : refusée
 COTE_LOTERIE = 10.0       # R9 : au-delà, c'est un billet de loterie, quelle que soit sa composition
 
+# Paris que l'utilisateur ne veut plus jouer (préférence, pas statistique)
+PARIS_REFUSES = {"-3.5": "moins de 3,5 buts : tu ne veux plus ce pari (demande du 30/11)"}
+
 MOTS_ENTRAINEUR = ("sacked", "fired", "dismissed", "interim", "caretaker", "new manager", "new coach",
                    "new head coach", "parts ways", "part ways", "relieved of his duties", "appointed as",
                    "limogé", "intérim", "nouvel entraîneur")
@@ -85,7 +88,9 @@ def juger_selection(r, avec_actu=True):
     t = pe.type_pari(code, deux)
     source = str(r.get("source", ""))
 
-    # R6 — marchés qui nous ont coûté cher
+    # R6 — marchés qui nous ont coûté cher, et paris refusés par l'utilisateur
+    if base in PARIS_REFUSES:
+        J.append(("❌", "R6", PARIS_REFUSES[base]))
     if t is None:
         J.append(("❌", "R6", "pari combiné (résultat + buts, les deux marquent, 2 buts d'avance) ou inconnu : "
                               "1xBet y garde 6 à 13 % et ces paris n'ont passé que 2 fois sur 8"))
