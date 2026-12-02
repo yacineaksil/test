@@ -1,0 +1,12 @@
+{
+ "description": "Ticket « parfait » du 02/12 (10 agents) : San Antonio + Boston + Oklahoma City — version 2 matchs : San Antonio + Boston",
+ "origine": "robot",
+ "mise": null,
+ "devise": null,
+ "cote_totale": 1.546,
+ "selections": [
+  {"ligue": "nba", "date": "2026-12-02", "domicile": "Boston Celtics", "exterieur": "Charlotte Hornets", "pari": "1", "cote": 1.17},
+  {"ligue": "nba", "date": "2026-12-02", "domicile": "San Antonio Spurs", "exterieur": "Toronto Raptors", "pari": "1", "cote": 1.12},
+  {"ligue": "nba", "date": "2026-12-02", "domicile": "Oklahoma City Thunder", "exterieur": "Brooklyn Nets", "pari": "1", "cote": 1.18}
+ ]
+}
