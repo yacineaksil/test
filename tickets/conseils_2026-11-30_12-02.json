@@ -1,0 +1,37 @@
+{
+ "description": "Tickets et conseils du 30/11 au 02/12 (conversation). Montants volontairement absents. Les handicaps asiatiques (Benfica -1.25, Milan -0.25) ne sont pas réglables par les outils : notés à part dans LECONS.md.",
+ "origine": "robot",
+ "tickets": [
+  {"description": "30/11 — combiné de l'utilisateur (sélections réglables) : Espanyol ou nul + Milan ou nul", "origine": "utilisateur",
+   "selections": [
+    {"ligue": "esp.1", "date": "2026-11-30", "domicile": "Espanyol", "exterieur": "Getafe", "pari": "1N", "cote": 1.268},
+    {"ligue": "ita.1", "date": "2026-11-30", "domicile": "Cagliari", "exterieur": "AC Milan", "pari": "N2", "cote": 1.193}
+   ]},
+  {"description": "01/12 — nuit US : OKC seul (conseil)", "origine": "robot",
+   "selections": [{"ligue": "nba", "date": "2026-12-01", "domicile": "Brooklyn Nets", "exterieur": "Oklahoma City Thunder", "pari": "2", "cote": 1.301}]},
+  {"description": "01/12 — nuit US : OKC + Carolina (conseil cote ~2)", "origine": "robot",
+   "selections": [
+    {"ligue": "nba", "date": "2026-12-01", "domicile": "Brooklyn Nets", "exterieur": "Oklahoma City Thunder", "pari": "2", "cote": 1.301},
+    {"ligue": "nhl", "date": "2026-12-01", "domicile": "New York Rangers", "exterieur": "Carolina Hurricanes", "pari": "2", "cote": 1.49}
+   ]},
+  {"description": "01/12 — nuit US : ticket de l'utilisateur OKC + Missouri State + Murray State (1,792)", "origine": "utilisateur",
+   "selections": [
+    {"ligue": "nba", "date": "2026-12-01", "domicile": "Brooklyn Nets", "exterieur": "Oklahoma City Thunder", "pari": "2", "cote": 1.301},
+    {"ligue": "ncaab", "date": "2026-12-01", "domicile": "Missouri State Bears", "exterieur": "Lindenwood Lions", "pari": "1", "cote": 1.23},
+    {"ligue": "ncaab", "date": "2026-12-01", "domicile": "Murray State Racers", "exterieur": "Washington State Cougars", "pari": "1", "cote": 1.12}
+   ]},
+  {"description": "01/12 — « le plus sûr de la soirée » : Luton ou nul", "origine": "robot",
+   "selections": [{"ligue": "eng.3", "date": "2026-12-01", "domicile": "Blackpool", "exterieur": "Luton Town", "pari": "N2", "cote": 1.22}]},
+  {"description": "01/12 — variante 2 matchs : Huddersfield ou nul + Plymouth ou nul", "origine": "robot",
+   "selections": [
+    {"ligue": "eng.3", "date": "2026-12-01", "domicile": "Huddersfield Town", "exterieur": "Stevenage", "pari": "1N", "cote": 1.14},
+    {"ligue": "eng.3", "date": "2026-12-01", "domicile": "Plymouth Argyle", "exterieur": "Bromley", "pari": "1N", "cote": 1.13}
+   ]},
+  {"description": "01/12 — « cote 3 » : Plymouth + Huddersfield + Reading gagnent", "origine": "robot",
+   "selections": [
+    {"ligue": "eng.3", "date": "2026-12-01", "domicile": "Plymouth Argyle", "exterieur": "Bromley", "pari": "1", "cote": 1.35},
+    {"ligue": "eng.3", "date": "2026-12-01", "domicile": "Huddersfield Town", "exterieur": "Stevenage", "pari": "1", "cote": 1.43},
+    {"ligue": "eng.3", "date": "2026-12-01", "domicile": "Reading", "exterieur": "Doncaster Rovers", "pari": "1", "cote": 1.40}
+   ]}
+ ]
+}
