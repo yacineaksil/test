@@ -1,0 +1,13 @@
+{
+ "description": "Ticket ≈ 10 du 04/12 (synthèse des robots) : Roma + St. Louis + Atlanta +2,5 + Utah -2,5 — variante cote ≈ 11,4 avec St. Louis -1,5",
+ "origine": "robot",
+ "mise": null,
+ "devise": null,
+ "cote_totale": 8.27,
+ "selections": [
+  {"ligue": "ita.1", "date": "2026-12-04", "domicile": "Bologna", "exterieur": "AS Roma", "pari": "2", "cote": 1.69},
+  {"ligue": "nba", "date": "2026-12-05", "domicile": "Atlanta Hawks", "exterieur": "Philadelphia 76ers", "pari": "1 +2.5", "cote": 1.87},
+  {"ligue": "nhl", "date": "2026-12-05", "domicile": "St. Louis Blues", "exterieur": "Chicago Blackhawks", "pari": "1", "cote": 1.40},
+  {"ligue": "ncaaf", "date": "2026-12-05", "domicile": "Texas Tech Red Raiders", "exterieur": "Utah Utes", "pari": "2 -2.5", "cote": 1.87}
+ ]
+}
