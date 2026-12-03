@@ -1,0 +1,18 @@
+{
+ "description": "Ticket « fun » ~620-650 du 03/12 (10 agents) — billet de loterie, ~1 chance sur 950",
+ "origine": "robot",
+ "mise": null,
+ "devise": null,
+ "cote_totale": 621.4,
+ "selections": [
+  {"ligue": "nhl", "date": "2026-12-04", "domicile": "Detroit Red Wings", "exterieur": "Colorado Avalanche", "pari": "1", "cote": 2.24},
+  {"ligue": "nhl", "date": "2026-12-04", "domicile": "Ottawa Senators", "exterieur": "New Jersey Devils", "pari": "1", "cote": 1.70},
+  {"ligue": "nhl", "date": "2026-12-04", "domicile": "Edmonton Oilers", "exterieur": "Washington Capitals", "pari": "2", "cote": 1.98},
+  {"ligue": "ncaab", "date": "2026-12-04", "domicile": "Howard Bison", "exterieur": "Grambling Tigers", "pari": "2 +9.5", "cote": 1.93},
+  {"ligue": "nfl", "date": "2026-12-04", "domicile": "Los Angeles Rams", "exterieur": "Kansas City Chiefs", "pari": "-43.5", "cote": 1.89},
+  {"ligue": "ncaab", "date": "2026-12-04", "domicile": "Utah Tech Trailblazers", "exterieur": "Weber State Wildcats", "pari": "1 -5.5", "cote": 1.88},
+  {"ligue": "nhl", "date": "2026-12-04", "domicile": "Seattle Kraken", "exterieur": "Dallas Stars", "pari": "2 -1.5", "cote": 2.40},
+  {"ligue": "mex.1", "date": "2026-12-04", "domicile": "Monterrey", "exterieur": "Guadalajara", "pari": "2", "cote": 2.60},
+  {"ligue": "nba", "date": "2026-12-04", "domicile": "Portland Trail Blazers", "exterieur": "Utah Jazz", "pari": "2 +10.5", "cote": 1.926}
+ ]
+}
